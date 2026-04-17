@@ -1,0 +1,37 @@
+# Byte-compiled
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Builds
+build/
+dist/
+*.spec
+*.exe
+*.msi
+
+# Configuración local (pero mantener el template)
+config.json
+!config.json.template
+
+# Archivos temporales de audio
+*.wav
+*.mp3
+*.tmp
+
+# Logs
+*.log
+logs/
