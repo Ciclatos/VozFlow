@@ -1,47 +1,53 @@
-# VozFlow 🎙️
+# VozFlow
 
-**Dictado por voz para Windows - Alternativa libre a Wispr Flow**
+Dictado por voz multiplataforma para convertir audio en texto usando Groq Whisper, atajos globales y una interfaz de configuracion pensada para uso diario.
 
-Convierte tu voz en texto en cualquier aplicación usando la API ultrarrápida de Groq Whisper.
+VozFlow nace como una alternativa libre a herramientas de dictado comerciales: el usuario graba con un atajo, la aplicacion transcribe el audio y copia o escribe el texto resultante en la aplicacion activa.
 
-![Versión](https://img.shields.io/badge/versión-1.0.2-blue)
-![Python](https://img.shields.io/badge/python-3.11+-blue)
-![Plataforma](https://img.shields.io/badge/Windows-10%2F11-blue)
+## Enfoque del proyecto
 
-## ✨ Características
+- Automatizacion personal aplicada a escritura, documentacion y productividad.
+- Integracion practica con modelos de transcripcion mediante API.
+- Interfaz de escritorio con configuracion de microfono, idioma y precision.
+- Instaladores y guias para usuarios no tecnicos.
 
-- 🎨 **Interfaz profesional**: Dashboard moderno, sin terminal negra
-- 🎯 **Atajo inteligente**: Doble `Ctrl` para iniciar, un `Ctrl` para detener
-- ⚡ **Transcripción ultrarrápida**: ~3 segundos con Groq Whisper
-- 📋 **Portapapeles automático**: El texto siempre se copia al clipboard
-- 🎤 **Selección de micrófono con prueba**: Elige dispositivo y pruébalo antes de usar
-- 🎯 **Modos de precisión**: Rápido, Balanceado o Preciso
-- 🌐 **Multilingüe**: 6 idiomas soportados
-- 💰 **Económico**: ~$0.03 por hora de audio
-- 🖥️ **Universal**: Funciona en Word, Gmail, Slack, WhatsApp, etc.
+## Caracteristicas
 
-## 📦 Instalación (Elige una opción)
+- Atajo global: doble `Ctrl` para iniciar grabacion y un `Ctrl` para detener.
+- Transcripcion con Groq Whisper.
+- Copia automatica al portapapeles.
+- Seleccion y prueba de microfono.
+- Modos Rapido, Balanceado y Preciso.
+- Soporte multilingue: espanol, ingles, portugues, frances, aleman e italiano.
+- Interfaz moderna con bandeja del sistema.
+- Instaladores para Windows y guia para macOS.
 
-### Opción 1: Instalación Completa (Recomendada) ⭐
-Este instalador hace TODO automáticamente, incluyendo instalar Python si no lo tienes.
+## Stack
 
+- Python 3.11+
+- Groq API
+- PyAudio
+- pynput
+- pyautogui
+- pyperclip
+- customtkinter
+- pystray
+- Inno Setup
+
+## Instalacion
+
+### Windows
+
+Opcion recomendada para usuarios finales:
+
+```text
+1. Extrae el ZIP completo de VozFlow.
+2. Ejecuta INSTALAR.bat.
+3. Configura tu API key de Groq desde la aplicacion.
+4. Usa doble Ctrl para iniciar el dictado.
 ```
-1. Extrae el ZIP de VozFlow
-2. Haz doble clic en ➡️ INSTALAR.bat ⬅️
-3. Espera (5-10 minutos la primera vez)
-4. ¡Listo!
-```
 
-### Opción 2: Instalación Rápida
-Si ya tienes Python 3.11+ instalado:
-
-```
-1. Haz doble clic en ➡️ Instalar_Rapido.bat ⬅️
-2. Listo en 2-3 minutos
-```
-
-### Opción 3: Desde código fuente
-Para desarrolladores:
+Opcion desde codigo fuente:
 
 ```bash
 cd vozflow-app
@@ -51,143 +57,58 @@ pip install -r requirements.txt
 python -m vozflow
 ```
 
----
+### macOS
 
-## 🚀 Uso
+Consulta [vozflow-app/README_MAC.md](vozflow-app/README_MAC.md) para la instalacion manual y permisos requeridos.
 
-| Acción | Tecla |
-|--------|-------|
-| **Iniciar grabación** | Doble `Ctrl` (presiona dos veces rápido) |
-| **Detener grabación** | Un `Ctrl` |
+## Configuracion de API
 
-El texto se escribe donde esté tu cursor **Y** se copia automáticamente al portapapeles.
+VozFlow requiere una API key de Groq para transcribir audio. La clave se configura localmente por el usuario desde la app o mediante variable de entorno.
 
-### 💡 Tips
-- La app se minimiza a la bandeja del sistema (icono de micrófono azul)
-- Click derecho en el icono para acceder a configuración
-- Soporta español, inglés, portugués, francés, alemán e italiano
+Importante:
 
----
+- No incluyas claves reales en el repositorio.
+- No subas archivos de configuracion local.
+- Revisa la politica de privacidad y costos de Groq antes de usar la app en produccion.
 
-## ⚙️ Configuración
+## Costos estimados
 
-### Modos de Precisión
-En la configuración puedes elegir:
+Groq Whisper tiene un costo aproximado de USD 0.03 por hora de audio transcrita. Los costos reales pueden cambiar segun el proveedor.
 
-| Modo | Velocidad | Precisión | Uso recomendado |
-|------|-----------|-----------|-----------------|
-| ⚡ **Rápido** | ~2-3 seg | Buena | Notas rápidas |
-| ⚖️ **Balanceado** | ~3-4 seg | Mejor | Uso general (recomendado) |
-| 🎯 **Preciso** | ~4-5 seg | Máxima | Textos importantes |
+## Estructura
 
-### Configuración de Micrófono
-- Ve a Configuración → Micrófono
-- Selecciona tu dispositivo de la lista
-- **Haz clic en "Probar Micrófono"** para verificar que funcione
-- Si no aparece tu audífono, asegúrate de que esté conectado antes de abrir la ventana
-
----
-
-## 📁 Estructura del Proyecto
-
-```
+```text
 VozFlow/
-├── 📄 INSTALAR.bat              ⭐ Instalador completo (recomendado)
-├── 📄 Instalar_Rapido.bat       Instalación rápida (requiere Python)
-├── 📄 Desinstalar.bat           Desinstalador
-├── 📄 INSTALACION.md            Guía detallada de instalación
-├── 📄 vozflow.iss               Script para Inno Setup
-├── 📄 LICENSE.txt               Licencia MIT
-│
-├── 📁 vozflow-app/              La aplicación
-│   ├── 📁 vozflow/              Código fuente Python
-│   ├── 📁 assets/               Iconos
-│   ├── 📄 config.json           Configuración
-│   ├── 📄 requirements.txt      Dependencias
-│   └── 📄 CHANGELOG.md          Historial de cambios
-│
-└── 📄 README.md                 Este archivo
+├── INSTALAR.bat
+├── Instalar_Rapido.bat
+├── Desinstalar.bat
+├── INSTALACION.md
+├── INSTALACION_MANUAL.md
+├── AYUDA.md
+├── vozflow.iss
+├── vozflow-app/
+│   ├── vozflow/
+│   ├── assets/
+│   ├── requirements.txt
+│   └── CHANGELOG.md
+└── README.md
 ```
 
----
+## Documentacion
 
-## 💰 Costos
+- [INSTALACION.md](INSTALACION.md)
+- [INSTALACION_MANUAL.md](INSTALACION_MANUAL.md)
+- [AYUDA.md](AYUDA.md)
+- [vozflow-app/CHANGELOG.md](vozflow-app/CHANGELOG.md)
 
-Groq cobra **$0.03 por hora de audio** transcrita.
+## Autor
 
-| Uso diario | Costo mensual aproximado |
-|------------|--------------------------|
-| 10 minutos | ~$0.15 |
-| 30 minutos | ~$0.45 |
-| 1 hora | ~$0.90 |
+Carlos Diaz
 
----
+- GitHub: [Ciclatos](https://github.com/Ciclatos)
+- LinkedIn: [Carlos Diaz](https://www.linkedin.com/in/carlos-diaz-00a014303/)
+- Portafolio: [carlos-diaz-portfolio.vercel.app](https://carlos-diaz-portfolio.vercel.app/)
 
-## 🐛 Solución de Problemas
+## Licencia
 
-### "El instalador se cierra al presionar una tecla"
-**IMPORTANTE:** Extrae TODO el ZIP antes de ejecutar el instalador.
-No ejecutes desde dentro del ZIP.
-
-### "El micrófono de mis audífonos no aparece"
-1. Conecta los audífonos ANTES de abrir la ventana de configuración
-2. Haz clic en "🔄 Buscar" para refrescar la lista
-3. Si aún no aparece, Windows puede estar usando el micrófono de la laptop por defecto
-
-### "Python no encontrado"
-Usa `INSTALAR.bat` (no `Instalar_Rapido.bat`). Este instalador descarga e instala Python automáticamente.
-
-### "Error al instalar PyAudio"
-El instalador intentará solucionarlo automáticamente. Si persiste:
-1. Instala [Visual C++ Redistributable](https://aka.ms/vs/17/release/vc_redist.x64.exe)
-2. O sigue `INSTALACION_MANUAL.md` paso a paso
-
-### Los atajos no funcionan
-- Asegúrate de que no haya otra app usando `Ctrl`
-- Presiona `Ctrl` más rápido para el doble
-
-### La app no transcribe
-- Verifica tu conexión a internet
-- Revisa que la API key sea válida en [console.groq.com](https://console.groq.com)
-- Prueba el micrófono primero en la configuración
-
----
-
-## 📚 Documentación Adicional
-
-- `INSTALACION.md` - Guía detallada de instalación
-- `INSTALACION_MANUAL.md` - Instalación paso a paso manual
-- `AYUDA.md` - Solución de problemas comunes
-- `CHANGELOG.md` - Historial de versiones
-
----
-
-## 🧹 Desinstalación
-
-1. Ejecuta `Desinstalar.bat`, o
-2. Busca "Desinstalar VozFlow" en el menú de inicio, o
-3. Elimina manualmente la carpeta `%USERPROFILE%\VozFlow`
-
----
-
-## 📄 Licencia
-
-MIT License - Libre para usar y modificar.
-
----
-
-Hecho con ❤️ para Carlos.
-
-## 📝 Changelog
-
-### v1.0.2
-- 🎤 Prueba de micrófono antes de usar
-- 🎯 Selector de modo: Rápido/Balanceado/Preciso
-- 🐛 Correcciones en selección de micrófono
-
-### v1.0.1
-- 🎨 Nueva interfaz sin terminal
-- 🎤 Ventana dedicada para micrófono
-
-### v1.0.0
-- ✨ Lanzamiento inicial
+MIT License. Consulta [LICENSE.txt](LICENSE.txt).
